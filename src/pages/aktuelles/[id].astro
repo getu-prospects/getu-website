@@ -146,15 +146,31 @@ const formattedIban = donationIban.replace(/(.{4})/g, '$1 ').trim();
   <section id="geschichte" class="py-24 lg:py-32 bg-white scroll-mt-24">
     <div class="container mx-auto px-8">
       <div class="max-w-3xl mx-auto">
-        {cover && (
+        {cover && <figure class="mb-16">
           <Image
             src={cover.src}
             alt={cover.alt}
             widths={[768, 1536]}
             sizes="(min-width: 768px) 48rem, 100vw"
-            class="w-full aspect-16/9 object-cover mb-16"
+            class="w-full aspect-16/9 object-cover"
           />
-        )}
+          {cover.credit && <figcaption class="text-sm text-body mt-3">
+            Foto:{' '}
+            <a
+              href={cover.credit.authorUrl}
+              class="text-secondary hover:underline"
+            >
+              {cover.credit.author}
+            </a
+            >{' '} auf{' '}
+            <a
+              href={cover.credit.sourceUrl}
+              class="text-secondary hover:underline"
+            >
+              Unsplash
+            </a>
+          </figcaption>}
+        </figure>}
         <div class="news-content text-body text-lg font-light leading-relaxed">
           <Content />
         </div>

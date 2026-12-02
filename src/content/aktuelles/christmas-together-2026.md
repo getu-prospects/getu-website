@@ -6,6 +6,10 @@ donationReference: 'Christmas Together 2026'
 cover:
   src: '../../assets/images/christmas/festtafel.jpg'
   alt: 'Eine festlich gedeckte Weihnachtstafel mit Kerzen, Lichterketten und Tannengrün'
+  credit:
+    author: 'Dragon White Munthe'
+    authorUrl: 'https://unsplash.com/de/@fotomagi?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText'
+    sourceUrl: 'https://unsplash.com/de/fotos/festliche-festtagstischdeckung-mit-goldenen-stuhlen-und-lichtern-9b1Jum6uw2g?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText'
 ---
 
 Für viele Menschen in unserer Stadt ist Heiligabend der einsamste Abend des Jahres. Manche leben weit weg von ihrer Familie, manche haben sie verloren, und manche haben einfach niemanden, mit dem sie an einem Tisch sitzen können. Deshalb öffnen wir unsere Türen: Kommen Sie, wie Sie sind. Bei uns ist ein Platz am Tisch für Sie frei, wie in einer Familie.

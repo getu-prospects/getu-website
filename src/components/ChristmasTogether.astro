@@ -1,12 +1,16 @@
 ---
 // Seasonal homepage hero for Christmas Together 2026. It replaces hero-2 until
 // Christmas is over; remove it and put <Hero2 /> back in January 2027.
+import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
-// Unsplash licence (free, no attribution required):
-// https://images.unsplash.com/photo-1763463608728-6eeb317023d2
-import festiveTable from '../assets/images/christmas/festtafel.jpg';
 
-const postUrl = '/aktuelles/christmas-together-2026';
+// The hero shows the cover photo of the post, with its credit.
+const post = await getEntry('aktuelles', 'christmas-together-2026');
+const cover = post?.data.cover;
+if (!cover) {
+  throw new Error('christmas-together-2026 needs a cover photo for the hero');
+}
+const postUrl = `/aktuelles/${post.id}`;
 
 // A Herrnhut star seen from the front: long rays with short rays between.
 const starPoints = (rays: number, outer: number, inner: number) =>
@@ -58,7 +62,7 @@ const greetings = [
 
 <section class="christmas-hero relative overflow-hidden text-white">
   <Image
-    src={festiveTable}
+    src={cover.src}
     alt=""
     widths={[800, 1600, 2400]}
     sizes="100vw"
@@ -94,6 +98,12 @@ const greetings = [
   <div
     class="container relative mx-auto px-8 pt-48 lg:pt-44 pb-14 lg:pb-10 grid lg:grid-cols-[1.15fr_1fr] gap-16 items-center"
   >
+    {cover.credit && <p
+      class="photo-credit absolute right-8 bottom-3 text-xs text-white/60"
+    >
+      Foto: <a href={cover.credit.authorUrl}>{cover.credit.author}</a> auf{' '}
+      <a href={cover.credit.sourceUrl}>Unsplash</a>
+    </p>}
     <div>
       <p class="text-(--candle) font-semibold">
         Christmas Together, Heiligabend 2026
@@ -236,6 +246,11 @@ const greetings = [
   .star {
     color: rgb(246 200 107 / 0.6);
     filter: drop-shadow(0 0 24px rgb(246 200 107 / 0.55));
+  }
+
+  .photo-credit a:hover {
+    color: var(--candle);
+    text-decoration: underline;
   }
 
   .place-card {

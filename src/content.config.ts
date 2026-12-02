@@ -18,7 +18,20 @@ const aktuelles = defineCollection({
         .max(140)
         .regex(/^[^\r\n]+$/)
         .optional(),
-      cover: z.object({ src: image(), alt: z.string().min(1) }).optional(),
+      cover: z
+        .object({
+          src: image(),
+          alt: z.string().min(1),
+          // Required credit for photos we did not take ourselves.
+          credit: z
+            .object({
+              author: z.string().min(1),
+              authorUrl: z.url(),
+              sourceUrl: z.url(),
+            })
+            .optional(),
+        })
+        .optional(),
     }),
 });
 
