@@ -1,14 +1,14 @@
 ---
-title: 'Christmas Joy: Weihnachten mit unseren obdachlosen Nachbarn'
-summary: 'Seit 2016 sind wir jedes Jahr am 26. Dezember für obdachlose Menschen in Berlin unterwegs, mit einer warmen Mahlzeit und einem freundlichen Wort. 2024 haben wir gemeinsam 150 Menschen versorgt. In diesem Jahr möchten wir noch mehr erreichen.'
+title: 'Christmas Joy: Weihnachtsfreude für Menschen in Not'
+summary: 'Seit 2016 sind wir jedes Jahr am 26. Dezember für Menschen in Not in Berlin unterwegs, mit einer warmen Mahlzeit und einem freundlichen Wort. 2024 haben wir gemeinsam 150 Menschen versorgt. In diesem Jahr möchten wir noch mehr erreichen.'
 date: 2026-12-02
 donationReference: 'Christmas Together 2026'
 cover:
-  src: '../../assets/images/christmas/getu-ausgabe-1.jpeg'
-  alt: 'Ehrenamtliche von GeTu Prospects mit Weihnachtsmützen und Tüten voller Mahlzeiten am U-Bahnhof Kottbusser Tor'
+  src: '../../assets/images/christmas/christmas-joy-vorbereitung.jpg'
+  alt: 'Ein Ehrenamtlicher packt Essen und Getränke für die Essensausgabe'
 ---
 
-Seit 2016 feiern wir jedes Jahr Weihnachten mit unseren obdachlosen Nachbarn in Berlin. Am zweiten Weihnachtstag gehen wir zu den Menschen, die die Feiertage auf der Straße verbringen. Wir bringen eine warme Mahlzeit, ein gutes Wort und Zeit zum Zuhören. Mit der Liebe Christi haben wir dabei immer wieder Gesichter aufleuchten sehen.
+Seit 2016 teilen wir jedes Jahr Weihnachten mit Menschen in Berlin, die Unterstützung brauchen. Am zweiten Weihnachtstag gehen wir zu ihnen, ob sie auf der Straße leben oder auf andere Weise in Not sind. Wir bringen eine warme Mahlzeit, ein gutes Wort und Zeit zum Zuhören. Mit der Liebe Christi haben wir dabei immer wieder Gesichter aufleuchten sehen.
 
 ## Wann und wo
 
