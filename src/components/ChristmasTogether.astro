@@ -1,88 +1,199 @@
 ---
-// Seasonal homepage band for Christmas Together 2026. Remove in January 2027.
-import { Image } from 'astro:assets';
-import groupPhoto from '../assets/images/christmas/gorlitz-3.jpeg';
-
+// Seasonal homepage hero for Christmas Together 2026. It replaces hero-2 until
+// Christmas is over; remove it and put <Hero2 /> back in January 2027.
 const postUrl = '/aktuelles/christmas-together-2026';
-const facts = [
-  { label: 'Wann', value: 'Do., 24. Dezember, 17–21 Uhr' },
-  { label: 'Wo', value: 'Andreas-Kirchengemeinde, 13435 Berlin' },
-  { label: 'Anmeldung', value: 'bis 10. Dezember 2026' },
+
+// A Herrnhut star seen from the front: long rays with short rays between.
+const starPoints = (rays: number, outer: number, inner: number) =>
+  Array.from({ length: rays * 2 }, (_, i) => {
+    const radius = i % 2 === 0 ? outer : inner;
+    const angle = (Math.PI * i) / rays - Math.PI / 2;
+    return `${(100 + radius * Math.cos(angle)).toFixed(1)},${(100 + radius * Math.sin(angle)).toFixed(1)}`;
+  }).join(' ');
+
+const greetings = [
+  { text: 'Frohe Weihnachten', lang: 'de' },
+  { text: 'Merry Christmas', lang: 'en' },
+  { text: 'Ẹ ku ọdun Keresimesi', lang: 'yo' },
+  { text: 'Joyeux Noël', lang: 'fr' },
+  { text: 'عيد ميلاد مجيد', lang: 'ar' },
+  { text: 'Wesołych Świąt', lang: 'pl' },
+  { text: 'Barka da Kirsimeti', lang: 'ha' },
+  { text: 'Feliz Navidad', lang: 'es' },
+  { text: 'Krismasi Njema', lang: 'sw' },
+  { text: 'Веселого Різдва', lang: 'uk' },
+  { text: 'Buon Natale', lang: 'it' },
+  { text: 'Καλά Χριστούγεννα', lang: 'el' },
 ];
 ---
 
-<section class="relative bg-primary text-white overflow-hidden">
-  <svg
-    aria-hidden="true"
-    class="absolute right-6 top-10 w-40 h-40 text-(--tp-theme-3) opacity-15 hidden lg:block"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-  >
-    <path
-      d="M12 0l2.4 8.2L22.8 6l-6 6 6 6-8.4-2.2L12 24l-2.4-8.2L1.2 18l6-6-6-6 8.4 2.2z"
-    ></path>
-  </svg>
+<section class="christmas-hero relative overflow-hidden text-white">
+  <div class="glow" aria-hidden="true"></div>
 
-  <div class="grid lg:grid-cols-2">
-    <div class="relative min-h-72 lg:min-h-[34rem]">
-      <Image
-        src={groupPhoto}
-        alt="Familien und Ehrenamtliche von GeTu, Kinder mit Weihnachtsmützen, bei der Weihnachtsaktion im Görlitzer Park"
-        widths={[800, 1400]}
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        class="absolute inset-0 w-full h-full object-cover"
-      />
-      <div
-        class="absolute -bottom-6 right-8 lg:bottom-auto lg:top-12 lg:-right-8 w-16 h-16 bg-secondary z-10"
-      ></div>
+  <div
+    class="container relative mx-auto px-8 pt-32 lg:pt-36 pb-14 lg:pb-12 grid lg:grid-cols-[1.15fr_1fr] gap-16 items-center"
+  >
+    <div>
+      <p class="text-(--candle) font-semibold">
+        Christmas Together, Heiligabend 2026
+      </p>
+      <h1
+        class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.02] tracking-tight mt-5 max-w-[12ch]"
+      >
+        Ein Platz am Tisch ist für Sie frei.
+      </h1>
+      <p
+        class="text-lg md:text-xl font-light leading-relaxed text-white/85 mt-8 max-w-xl"
+      >
+        Niemand sollte an Weihnachten allein sein. Feiern Sie Heiligabend mit
+        uns: mit Essen und Trinken, Live-Musik, Weihnachtsliedern aus vielen
+        Nationen und einem Theaterstück.
+      </p>
+      <div class="flex flex-wrap items-center gap-4 mt-10">
+        <a
+          href={`${postUrl}#anmeldung-bis-10-dezember`}
+          class="bg-secondary text-white py-4 px-8 font-semibold hover:bg-(--candle) hover:text-primary transition-colors"
+        >
+          Platz reservieren
+        </a>
+        <a
+          href={`${postUrl}#spenden`}
+          class="border border-white/40 py-4 px-8 font-semibold hover:border-(--candle) hover:text-(--candle) transition-colors"
+        >
+          Für den Abend spenden
+        </a>
+      </div>
     </div>
 
-    <div
-      class="relative px-8 py-16 lg:px-20 lg:py-20 flex flex-col justify-center"
-    >
-      <span
-        class="self-start bg-secondary text-xs font-semibold uppercase tracking-wider px-3 py-1.5"
+    <div class="relative flex flex-col items-center">
+      <svg
+        class="star w-40 sm:w-48 lg:w-56 -mb-6 relative z-10"
+        viewBox="0 0 200 260"
+        aria-hidden="true"
       >
-        Heiligabend 2026
-      </span>
-      <h2 class="text-4xl md:text-5xl font-bold mt-6 leading-tight">
-        Christmas Together
-      </h2>
-      <p class="text-xl md:text-2xl font-light text-(--tp-theme-3) mt-3">
-        Niemand sollte an Weihnachten allein sein.
-      </p>
-      <div class="h-1 w-16 bg-secondary my-6"></div>
-      <p class="text-lg font-light leading-relaxed text-gray-100">
-        Wir laden alle, die Heiligabend nicht allein verbringen möchten, zu
-        unserer Weihnachtsfeier ein: mit Essen und Trinken, Live-Musik,
-        Weihnachtsliedern aus vielen Nationen und einem Theaterstück.
-      </p>
-      <div class="flex flex-wrap items-center gap-x-8 gap-y-4 mt-8">
-        <a
-          href={postUrl}
-          class="bg-secondary text-white py-3 px-8 font-medium hover:bg-white hover:text-primary transition-colors"
-        >
-          Infos und Anmeldung
-        </a>
-        <a href={`${postUrl}#spenden`} class="text-secondary font-medium">
-          Jetzt spenden →
-        </a>
+        <line x1="100" y1="0" x2="100" y2="60" stroke="currentColor"></line>
+        <g transform="translate(0 60)">
+          <polygon points={starPoints(8, 96, 30)} fill="var(--candle)"
+          ></polygon>
+          <polygon
+            points={starPoints(8, 62, 22)}
+            fill="#fff3d1"
+            transform="rotate(22.5 100 100)"></polygon>
+          <circle cx="100" cy="100" r="14" fill="#fffaf0"></circle>
+        </g>
+      </svg>
+
+      <div
+        class="place-card bg-white text-primary w-full max-w-sm p-8 sm:p-10 shadow-2xl"
+      >
+        <p class="text-3xl font-extrabold">Ihr Platz</p>
+        <dl class="mt-6 space-y-4 text-body">
+          <div>
+            <dt class="sr-only">Wann</dt>
+            <dd>
+              <span class="block text-primary font-semibold text-lg"
+                >Donnerstag, 24. Dezember</span
+              >
+              17 bis 21 Uhr
+            </dd>
+          </div>
+          <div>
+            <dt class="sr-only">Wo</dt>
+            <dd>
+              <span class="block text-primary font-semibold"
+                >Andreas-Kirchengemeinde am Seggeluchbecken</span
+              >
+              Finsterwalder Str. 66–68, 13435 Berlin
+            </dd>
+          </div>
+          <div class="border-t border-dashed border-(--tp-grey-2) pt-4">
+            <dt class="sr-only">Anmeldung</dt>
+            <dd class="text-secondary font-semibold">
+              Bitte bis 10. Dezember anmelden
+            </dd>
+          </div>
+        </dl>
       </div>
     </div>
   </div>
 
-  <dl class="bg-(--tp-theme-2)">
-    <div
-      class="container mx-auto px-8 py-6 grid sm:grid-cols-3 gap-x-10 gap-y-4"
-    >
-      {facts.map(({ label, value }) => <div>
-        <dt
-          class="uppercase tracking-widest text-xs font-semibold text-(--tp-theme-3)"
-        >
-          {label}
-        </dt>
-        <dd class="font-medium mt-1">{value}</dd>
-      </div>)}
+  <div
+    class="greetings relative border-t border-white/10 py-5 overflow-hidden"
+  >
+    <div class="track flex w-max">
+      {
+        [false, true].map((isCopy) => (
+          <ul class="flex shrink-0" aria-hidden={isCopy ? 'true' : undefined}>
+            {greetings.map(({ text, lang }) => (
+              <li
+                lang={lang}
+                class="px-8 text-xl sm:text-2xl font-light text-white/70 whitespace-nowrap"
+              >
+                {text}
+              </li>
+            ))}
+          </ul>
+        ))
+      }
     </div>
-  </dl>
+  </div>
 </section>
+
+<style>
+  .christmas-hero {
+    --candle: #f6c86b;
+    background: #142626;
+  }
+
+  /* Warm candle light behind the star and the place card. */
+  .glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        40rem 30rem at 72% 35%,
+        rgb(246 200 107 / 0.22),
+        transparent 70%
+      ),
+      radial-gradient(60rem 40rem at 10% 100%, #1e3737, transparent 70%);
+  }
+
+  .star {
+    color: rgb(246 200 107 / 0.6);
+    filter: drop-shadow(0 0 24px rgb(246 200 107 / 0.55));
+  }
+
+  .place-card {
+    border-top: 6px solid var(--candle);
+  }
+
+  @media (min-width: 1024px) {
+    .place-card {
+      transform: rotate(-2deg);
+    }
+  }
+
+  .greetings li::before {
+    content: '✶';
+    color: var(--candle);
+    margin-right: 4rem;
+    font-size: 0.9rem;
+    vertical-align: middle;
+  }
+
+  .track {
+    animation: drift 60s linear infinite;
+  }
+
+  @keyframes drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+    }
+  }
+</style>

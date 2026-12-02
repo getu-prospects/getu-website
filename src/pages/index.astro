@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero2 from '../components/hero-2.astro';
 import SiteCallout from '../components/SiteCallout.astro';
 import ChristmasTogether from '../components/ChristmasTogether.astro';
 import NewsCard from '../components/NewsCard.astro';
@@ -15,9 +14,6 @@ const latestNewsItems = (await getCollection('aktuelles'))
 ---
 
 <BaseLayout title="Interkultureller Verein in Berlin">
-  <!-- Hero Section with improved layout and spacing -->
-  <Hero2 />
-
   <ChristmasTogether />
 
   {latestNewsItems.length > 0 && <section
