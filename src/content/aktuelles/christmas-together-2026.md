@@ -2,6 +2,8 @@
 title: 'Christmas Together: Heiligabend gemeinsam feiern'
 summary: 'Niemand sollte an Weihnachten allein sein. Am 24. Dezember 2026 laden wir alle, die diesen Abend nicht allein verbringen möchten, zu unserer Heiligabend-Feier in Berlin-Reinickendorf ein. Bitte melden Sie sich bis 10. Dezember an.'
 date: 2026-12-01
+category: 'Veranstaltung'
+location: 'Andreas-Kirchengemeinde, Berlin-Reinickendorf'
 donationReference: 'Christmas Together 2026'
 cover:
   src: '../../assets/images/christmas/festtafel.jpg'

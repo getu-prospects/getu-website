@@ -1,0 +1,56 @@
+---
+// The newest post, large: photo on the left, text on the right.
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { formatNewsDate } from '../lib/news';
+
+interface Props {
+  newsItem: CollectionEntry<'aktuelles'>;
+}
+
+const { newsItem } = Astro.props;
+const { title, summary, date, category, location, cover } = newsItem.data;
+const href = `/aktuelles/${newsItem.id}`;
+---
+
+<article class="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+  <a
+    href={href}
+    tabindex="-1"
+    aria-hidden="true"
+    class="lg:col-span-7 relative block overflow-hidden aspect-16/10 bg-primary"
+  >
+    {cover && (
+      <Image
+        src={cover.src}
+        alt=""
+        widths={[640, 960, 1400]}
+        sizes="(min-width: 1024px) 58vw, 100vw"
+        loading="eager"
+        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+      />
+    )}
+    <span
+      class="absolute top-0 left-0 bg-secondary text-white text-xs font-semibold uppercase tracking-wider px-4 py-2"
+    >
+      {category}
+    </span>
+  </a>
+
+  <div class="lg:col-span-5">
+    <p class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-body">
+      <time datetime={date.toISOString()}>{formatNewsDate(date)}</time>
+      {location && <span>{location}</span>}
+    </p>
+    <h2 class="text-3xl lg:text-4xl font-bold text-primary leading-tight mt-4">
+      <a href={href} class="hover:text-secondary transition-colors">{title}</a>
+    </h2>
+    <p class="text-lg text-body font-light leading-relaxed mt-5">{summary}</p>
+    <a
+      href={href}
+      class="inline-block text-secondary font-semibold mt-6"
+      aria-label={`Weiterlesen: ${title}`}
+      >Weiterlesen →</a
+    >
+  </div>
+</article>

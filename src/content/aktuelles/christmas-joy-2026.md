@@ -2,6 +2,8 @@
 title: 'Christmas Joy: Weihnachtsfreude für Menschen in Not'
 summary: 'Seit 2016 sind wir jedes Jahr am 26. Dezember für Menschen in Not in Berlin unterwegs, mit einer warmen Mahlzeit und einem freundlichen Wort. 2024 haben wir gemeinsam 150 Menschen versorgt. In diesem Jahr möchten wir noch mehr erreichen.'
 date: 2026-12-02
+category: 'Weihnachtsaktion'
+project: weihnachten
 donationReference: 'Christmas Together 2026'
 cover:
   src: '../../assets/images/christmas/getu-ausgabe-1.jpeg'

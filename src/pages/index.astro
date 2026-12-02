@@ -1,9 +1,10 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteCallout from '../components/SiteCallout.astro';
 import ChristmasTogether from '../components/ChristmasTogether.astro';
 import NewsCard from '../components/NewsCard.astro';
+import { formatNewsDate, getNewsItems } from '../lib/news';
 import Familienberatung from '../assets/images/services/beratung.jpg';
 import Erziehungsbeistand from '../assets/images/services/erziehung.jpg';
 import Einzelfallhilfe from '../assets/images/services/hilfe.jpg';
@@ -14,9 +15,7 @@ if (!christmasPost?.data.cover) {
   throw new Error('christmas-together-2026 needs a cover photo for the hero');
 }
 
-const latestNewsItems = (await getCollection('aktuelles'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+const [featuredItem, ...moreItems] = (await getNewsItems()).slice(0, 4);
 ---
 
 <BaseLayout
@@ -28,29 +27,44 @@ const latestNewsItems = (await getCollection('aktuelles'))
     cover={christmasPost.data.cover}
   />
 
-  {latestNewsItems.length > 0 && <section
-    class="bg-(--tp-grey-1) py-24 lg:py-32"
-  >
+  {featuredItem && <section class="bg-(--tp-grey-1) py-24 lg:py-32">
     <div class="container mx-auto px-8">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-12">
-        <div>
-          <h6
-            class="text-secondary uppercase tracking-widest text-sm font-semibold mb-4"
-          >
-            AKTUELLES
-          </h6>
-          <h2 class="text-3xl md:text-4xl font-bold text-primary">
-            Neues aus dem Verein
-          </h2>
-        </div>
+        <h2 class="text-3xl md:text-4xl font-bold text-primary">
+          Neues aus dem Verein
+        </h2>
         <a href="/aktuelles" class="text-secondary font-medium">
           Alle Neuigkeiten →
         </a>
       </div>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {latestNewsItems.map((newsItem) => (
-          <NewsCard newsItem={newsItem} />
-        ))}
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12">
+        <div class="lg:col-span-7 flex">
+          <NewsCard newsItem={featuredItem} />
+        </div>
+        <ul class="lg:col-span-5 divide-y divide-(--tp-grey-2)/30">
+          {moreItems.map((newsItem) => <li class="py-6 first:pt-0">
+            <a href={`/aktuelles/${newsItem.id}`} class="group block">
+              <p class="flex items-center gap-3 text-sm text-body">
+                <span
+                  class="text-secondary font-semibold uppercase tracking-wider text-xs"
+                >
+                  {newsItem.data.category}
+                </span>
+                <time datetime={newsItem.data.date.toISOString()}>
+                  {formatNewsDate(newsItem.data.date)}
+                </time>
+              </p>
+              <h3
+                class="text-lg font-bold text-primary mt-2 group-hover:text-secondary transition-colors"
+              >
+                {newsItem.data.title}
+              </h3>
+              <p class="text-body font-light mt-2 line-clamp-2">
+                {newsItem.data.summary}
+              </p>
+            </a>
+          </li>)}
+        </ul>
       </div>
     </div>
   </section>}

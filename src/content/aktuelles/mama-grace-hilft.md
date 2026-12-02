@@ -2,6 +2,7 @@
 title: 'Mama Grace hilft: Hilfe, die zu den Menschen kommt'
 summary: 'Grace Lola Adenmosun besucht Menschen in Not in Berlin zu Hause. Eine private Spende macht es möglich, dass GeTu Prospects sie dafür anstellt. Jetzt suchen wir Menschen, die diesen Dienst mittragen.'
 date: 2026-09-30
+category: 'Projekt'
 donationReference: 'Spende Mama Grace'
 cover:
   src: '../../assets/images/ehrenamtstag/grace-am-stand.jpg'
