@@ -13,7 +13,8 @@ export async function getStaticPaths() {
 
 const { newsItem } = Astro.props;
 const { Content } = await render(newsItem);
-const { title, summary, date, donationReference, cover } = newsItem.data;
+const { title, summary, date, donationReference, cover, gallery } =
+  newsItem.data;
 const formattedDate = date.toLocaleDateString('de-DE', {
   day: 'numeric',
   month: 'long',
@@ -174,6 +175,23 @@ const formattedIban = donationIban.replace(/(.{4})/g, '$1 ').trim();
         <div class="news-content text-body text-lg font-light leading-relaxed">
           <Content />
         </div>
+
+        {gallery && <section class="mt-16">
+          <h2 class="text-primary text-[1.75rem] font-bold leading-tight mb-8">
+            {gallery.title}
+          </h2>
+          <ul class="grid grid-cols-2 md:grid-cols-3 gap-3">
+            {gallery.images.map((photo) => <li>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                widths={[320, 640]}
+                sizes="(min-width: 768px) 16rem, 50vw"
+                class="w-full aspect-square object-cover"
+              />
+            </li>)}
+          </ul>
+        </section>}
 
         <a
           href="/aktuelles"

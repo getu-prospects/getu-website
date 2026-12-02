@@ -32,6 +32,15 @@ const aktuelles = defineCollection({
             .optional(),
         })
         .optional(),
+      // Photos shown as a grid under the text.
+      gallery: z
+        .object({
+          title: z.string().min(1),
+          images: z
+            .array(z.object({ src: image(), alt: z.string().min(1) }))
+            .min(1),
+        })
+        .optional(),
     }),
 });
 

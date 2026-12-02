@@ -4,8 +4,23 @@ summary: 'Seit 2016 sind wir jedes Jahr am 26. Dezember für Menschen in Not in 
 date: 2026-12-02
 donationReference: 'Christmas Together 2026'
 cover:
-  src: '../../assets/images/christmas/christmas-joy-vorbereitung.jpg'
-  alt: 'Ein Ehrenamtlicher packt Essen und Getränke für die Essensausgabe'
+  src: '../../assets/images/christmas/getu-ausgabe-1.jpeg'
+  alt: 'Ehrenamtliche von GeTu Prospects mit Weihnachtsmützen und Tüten voller Mahlzeiten am U-Bahnhof Kottbusser Tor'
+gallery:
+  title: 'Eindrücke von 2024'
+  images:
+    - src: '../../assets/images/christmas/getu-ausgabe-4.jpeg'
+      alt: 'Ein Ehrenamtlicher mit Weihnachtsmütze reicht am Kottbusser Tor eine warme Mahlzeit weiter'
+    - src: '../../assets/images/christmas/getu-ausgabe-2.jpeg'
+      alt: 'Ein Ehrenamtlicher mit Weihnachtsmütze und ein Mann mit seiner Mahlzeit lächeln gemeinsam in die Kamera'
+    - src: '../../assets/images/christmas/getu-ausgabe-5.jpg'
+      alt: 'Ehrenamtliche und Kinder packen in einem Raum Tüten für die Ausgabe'
+    - src: '../../assets/images/christmas/getu-ausgabe-3.jpeg'
+      alt: 'Eine Ehrenamtliche mit Rentiergeweih neben einem Mann, der gerade eine Mahlzeit bekommen hat'
+    - src: '../../assets/images/christmas/getu-ausgabe-7.jpeg'
+      alt: 'Ehrenamtliche mit Weihnachtsmütze bei Menschen an einer Mauer voller Graffiti'
+    - src: '../../assets/images/christmas/gorlitz-2.jpeg'
+      alt: 'Eine Hand hält eine verpackte Mahlzeit auf einem Weg im Görlitzer Park'
 ---
 
 Seit 2016 teilen wir jedes Jahr Weihnachten mit Menschen in Berlin, die Unterstützung brauchen. Am zweiten Weihnachtstag gehen wir zu ihnen, ob sie auf der Straße leben oder auf andere Weise in Not sind. Wir bringen eine warme Mahlzeit, ein gutes Wort und Zeit zum Zuhören. Mit der Liebe Christi haben wir dabei immer wieder Gesichter aufleuchten sehen.
