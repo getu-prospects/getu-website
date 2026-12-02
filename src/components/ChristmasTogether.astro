@@ -73,12 +73,15 @@ const greetings = [
       >
         <line x1="100" y1="0" x2="100" y2="60" stroke="currentColor"></line>
         <g transform="translate(0 60)">
-          <polygon points={starPoints(8, 96, 30)} fill="var(--candle)"
+          <polygon
+            points={starPoints(8, 96, 30)}
+            fill="var(--candle)"
           ></polygon>
           <polygon
             points={starPoints(8, 62, 22)}
             fill="#fff3d1"
-            transform="rotate(22.5 100 100)"></polygon>
+            transform="rotate(22.5 100 100)"
+          ></polygon>
           <circle cx="100" cy="100" r="14" fill="#fffaf0"></circle>
         </g>
       </svg>
@@ -117,24 +120,19 @@ const greetings = [
     </div>
   </div>
 
-  <div
-    class="greetings relative border-t border-white/10 py-5 overflow-hidden"
-  >
+  <div class="greetings relative border-t border-white/10 py-5 overflow-hidden">
     <div class="track flex w-max">
-      {
-        [false, true].map((isCopy) => (
-          <ul class="flex shrink-0" aria-hidden={isCopy ? 'true' : undefined}>
-            {greetings.map(({ text, lang }) => (
-              <li
-                lang={lang}
-                class="px-8 text-xl sm:text-2xl font-light text-white/70 whitespace-nowrap"
-              >
-                {text}
-              </li>
-            ))}
-          </ul>
-        ))
-      }
+      {[false, true].map((isCopy) => <ul
+        class="flex shrink-0"
+        aria-hidden={isCopy ? 'true' : undefined}
+      >
+        {greetings.map(({ text, lang }) => <li
+          lang={lang}
+          class="px-8 text-xl sm:text-2xl font-light text-white/70 whitespace-nowrap"
+        >
+          {text}
+        </li>)}
+      </ul>)}
     </div>
   </div>
 </section>
