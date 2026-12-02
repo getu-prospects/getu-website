@@ -3,67 +3,49 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero2 from '../components/hero-2.astro';
 import SiteCallout from '../components/SiteCallout.astro';
-import UpcomingEvents from '../components/UpcomingEvents.astro';
+import ChristmasTogether from '../components/ChristmasTogether.astro';
+import NewsCard from '../components/NewsCard.astro';
 import Familienberatung from '../assets/images/services/beratung.jpg';
 import Erziehungsbeistand from '../assets/images/services/erziehung.jpg';
 import Einzelfallhilfe from '../assets/images/services/hilfe.jpg';
 
-const [latestNewsItem] = (await getCollection('aktuelles')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const latestNewsItems = (await getCollection('aktuelles'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
 ---
 
 <BaseLayout title="Interkultureller Verein in Berlin">
   <!-- Hero Section with improved layout and spacing -->
   <Hero2 />
 
-  {latestNewsItem && <section class="pt-20">
+  <ChristmasTogether />
+
+  {latestNewsItems.length > 0 && <section
+    class="bg-(--tp-grey-1) py-24 lg:py-32"
+  >
     <div class="container mx-auto px-8">
-      <div class="max-w-3xl mx-auto bg-(--tp-grey-1) p-8 sm:p-12">
-        <h6
-          class="text-secondary uppercase tracking-widest text-sm font-semibold mb-4"
-        >
-          AKTUELLES
-        </h6>
-        <h2 class="text-2xl md:text-3xl font-bold text-primary">
-          {latestNewsItem.data.title}
-        </h2>
-        <div class="h-1 w-16 bg-secondary my-6" />
-        <p class="text-body font-light leading-relaxed mb-6">
-          {latestNewsItem.data.summary}
-        </p>
-        <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
-          {latestNewsItem.data.donationReference && <a
-            href={`/aktuelles/${latestNewsItem.id}#spenden`}
-            class="inline-block bg-secondary text-white py-3 px-8 font-medium transition-all"
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-12">
+        <div>
+          <h6
+            class="text-secondary uppercase tracking-widest text-sm font-semibold mb-4"
           >
-            Jetzt spenden
-          </a>}
-          <a
-            href={`/aktuelles/${latestNewsItem.id}`}
-            class="group inline-flex items-center text-secondary font-medium"
-          >
-            Weiterlesen
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="h-5 w-5 ml-2 transform transition-transform duration-300 group-hover:translate-x-1"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
-              <path
-                fill-rule="evenodd"
-                d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z"
-                clip-rule="evenodd"
-              />
-            </svg>
-          </a>
+            AKTUELLES
+          </h6>
+          <h2 class="text-3xl md:text-4xl font-bold text-primary">
+            Neues aus dem Verein
+          </h2>
         </div>
+        <a href="/aktuelles" class="text-secondary font-medium">
+          Alle Neuigkeiten →
+        </a>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {latestNewsItems.map((newsItem) => (
+          <NewsCard newsItem={newsItem} />
+        ))}
       </div>
     </div>
   </section>}
-
-  <!-- Upcoming Events Section - Live Countdown Component -->
-  <!-- <UpcomingEvents /> -->
 
   <!-- About Section with improved layout -->
   <section class="py-36">

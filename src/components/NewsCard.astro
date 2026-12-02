@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+interface Props {
+  newsItem: CollectionEntry<'aktuelles'>;
+}
+
+const { newsItem } = Astro.props;
+const { title, summary, date, cover } = newsItem.data;
+---
+
+<a
+  href={`/aktuelles/${newsItem.id}`}
+  class="group bg-white flex flex-col shadow-sm hover:shadow-xl transition-shadow duration-300"
+>
+  <div class="relative overflow-hidden aspect-16/10 bg-primary">
+    {cover && (
+      <Image
+        src={cover.src}
+        alt={cover.alt}
+        widths={[480, 800]}
+        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+      />
+    )}
+    <time
+      datetime={date.toISOString()}
+      class="absolute top-4 left-4 bg-secondary text-white text-xs font-semibold uppercase tracking-wider px-3 py-1.5"
+    >
+      {date.toLocaleDateString('de-DE', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      })}
+    </time>
+  </div>
+  <div class="p-8 flex flex-col flex-1 border-t-4 border-secondary">
+    <h3
+      class="text-xl font-bold text-primary group-hover:text-secondary transition-colors"
+    >
+      {title}
+    </h3>
+    <p class="text-body font-light leading-relaxed mt-4 line-clamp-3">
+      {summary}
+    </p>
+    <span class="text-secondary font-medium mt-auto pt-6">Weiterlesen →</span>
+  </div>
+</a>

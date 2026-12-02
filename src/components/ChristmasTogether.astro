@@ -1,0 +1,88 @@
+---
+// Seasonal homepage band for Christmas Together 2026. Remove in January 2027.
+import { Image } from 'astro:assets';
+import groupPhoto from '../assets/images/christmas/gorlitz-3.jpeg';
+
+const postUrl = '/aktuelles/christmas-together-2026';
+const facts = [
+  { label: 'Wann', value: 'Do., 24. Dezember, 17–21 Uhr' },
+  { label: 'Wo', value: 'Andreas-Kirchengemeinde, 13435 Berlin' },
+  { label: 'Anmeldung', value: 'bis 10. Dezember 2026' },
+];
+---
+
+<section class="relative bg-primary text-white overflow-hidden">
+  <svg
+    aria-hidden="true"
+    class="absolute right-6 top-10 w-40 h-40 text-(--tp-theme-3) opacity-15 hidden lg:block"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+  >
+    <path
+      d="M12 0l2.4 8.2L22.8 6l-6 6 6 6-8.4-2.2L12 24l-2.4-8.2L1.2 18l6-6-6-6 8.4 2.2z"
+    ></path>
+  </svg>
+
+  <div class="grid lg:grid-cols-2">
+    <div class="relative min-h-72 lg:min-h-[34rem]">
+      <Image
+        src={groupPhoto}
+        alt="Familien und Ehrenamtliche von GeTu, Kinder mit Weihnachtsmützen, bei der Weihnachtsaktion im Görlitzer Park"
+        widths={[800, 1400]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        class="absolute inset-0 w-full h-full object-cover"
+      />
+      <div
+        class="absolute -bottom-6 right-8 lg:bottom-auto lg:top-12 lg:-right-8 w-16 h-16 bg-secondary z-10"
+      ></div>
+    </div>
+
+    <div
+      class="relative px-8 py-16 lg:px-20 lg:py-20 flex flex-col justify-center"
+    >
+      <span
+        class="self-start bg-secondary text-xs font-semibold uppercase tracking-wider px-3 py-1.5"
+      >
+        Heiligabend 2026
+      </span>
+      <h2 class="text-4xl md:text-5xl font-bold mt-6 leading-tight">
+        Christmas Together
+      </h2>
+      <p class="text-xl md:text-2xl font-light text-(--tp-theme-3) mt-3">
+        Niemand sollte an Weihnachten allein sein.
+      </p>
+      <div class="h-1 w-16 bg-secondary my-6"></div>
+      <p class="text-lg font-light leading-relaxed text-gray-100">
+        Wir laden alle, die Heiligabend nicht allein verbringen möchten, zu
+        unserer Weihnachtsfeier ein: mit Essen und Trinken, Live-Musik,
+        Weihnachtsliedern aus vielen Nationen und einem Theaterstück.
+      </p>
+      <div class="flex flex-wrap items-center gap-x-8 gap-y-4 mt-8">
+        <a
+          href={postUrl}
+          class="bg-secondary text-white py-3 px-8 font-medium hover:bg-white hover:text-primary transition-colors"
+        >
+          Infos und Anmeldung
+        </a>
+        <a href={`${postUrl}#spenden`} class="text-secondary font-medium">
+          Jetzt spenden →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <dl class="bg-(--tp-theme-2)">
+    <div
+      class="container mx-auto px-8 py-6 grid sm:grid-cols-3 gap-x-10 gap-y-4"
+    >
+      {facts.map(({ label, value }) => <div>
+        <dt
+          class="uppercase tracking-widest text-xs font-semibold text-(--tp-theme-3)"
+        >
+          {label}
+        </dt>
+        <dd class="font-medium mt-1">{value}</dd>
+      </div>)}
+    </div>
+  </dl>
+</section>

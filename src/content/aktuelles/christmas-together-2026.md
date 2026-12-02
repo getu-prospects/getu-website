@@ -3,6 +3,9 @@ title: 'Christmas Together: Heiligabend gemeinsam feiern'
 summary: 'Niemand sollte an Weihnachten allein sein. Am 24. Dezember 2026 laden wir alle, die diesen Abend nicht allein verbringen möchten, zu unserer Heiligabend-Feier in Berlin-Reinickendorf ein. Bitte melden Sie sich bis 10. Dezember an.'
 date: 2026-12-01
 donationReference: 'Christmas Together 2026'
+cover:
+  src: '../../assets/images/christmas/getu-ausgabe-4.jpeg'
+  alt: 'Ein Ehrenamtlicher mit Weihnachtsmütze reicht am U-Bahnhof Kottbusser Tor eine warme Mahlzeit weiter'
 ---
 
 Für viele Menschen in unserer Stadt ist Heiligabend der einsamste Abend des Jahres. Manche leben weit weg von ihrer Familie, manche haben sie verloren, und manche haben einfach niemanden, mit dem sie an einem Tisch sitzen können. Deshalb öffnen wir unsere Türen: Kommen Sie, wie Sie sind. Bei uns ist ein Platz am Tisch für Sie frei, wie in einer Familie.
