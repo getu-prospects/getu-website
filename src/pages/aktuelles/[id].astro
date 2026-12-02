@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
@@ -12,7 +13,7 @@ export async function getStaticPaths() {
 
 const { newsItem } = Astro.props;
 const { Content } = await render(newsItem);
-const { title, summary, date, donationReference } = newsItem.data;
+const { title, summary, date, donationReference, cover } = newsItem.data;
 const formattedDate = date.toLocaleDateString('de-DE', {
   day: 'numeric',
   month: 'long',
@@ -145,6 +146,31 @@ const formattedIban = donationIban.replace(/(.{4})/g, '$1 ').trim();
   <section id="geschichte" class="py-24 lg:py-32 bg-white scroll-mt-24">
     <div class="container mx-auto px-8">
       <div class="max-w-3xl mx-auto">
+        {cover && <figure class="mb-16">
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            widths={[768, 1536]}
+            sizes="(min-width: 768px) 48rem, 100vw"
+            class="w-full aspect-16/9 object-cover"
+          />
+          {cover.credit && <figcaption class="text-sm text-body mt-3">
+            Foto:{' '}
+            <a
+              href={cover.credit.authorUrl}
+              class="text-secondary hover:underline"
+            >
+              {cover.credit.author}
+            </a
+            >{' '} auf{' '}
+            <a
+              href={cover.credit.sourceUrl}
+              class="text-secondary hover:underline"
+            >
+              Unsplash
+            </a>
+          </figcaption>}
+        </figure>}
         <div class="news-content text-body text-lg font-light leading-relaxed">
           <Content />
         </div>
@@ -185,6 +211,20 @@ const formattedIban = donationIban.replace(/(.{4})/g, '$1 ').trim();
 <style>
   .news-content :global(p) {
     margin-bottom: 1.5rem;
+  }
+
+  .news-content :global(ul) {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .news-content :global(li) {
+    margin-bottom: 0.5rem;
+  }
+
+  .news-content :global(li::marker) {
+    color: var(--color-secondary);
   }
 
   .news-content :global(a) {

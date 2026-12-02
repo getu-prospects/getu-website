@@ -2,15 +2,17 @@
 // BaseLayout.astro
 import '../assets/global.css';
 import GetuLogo from '../assets/images/getu-logo.png';
-import AltFooter from '../components/AltFooter.astro';
+import AltFooter, { type PhotoCredit } from '../components/AltFooter.astro';
 
 interface Props {
   title: string;
   description?: string;
+  photoCredit?: PhotoCredit;
 }
 
 const {
   title,
+  photoCredit,
   description = 'GeTu Prospects e.V. - Interkultureller Verein in Berlin, der sich für gemeinsame Zukunft und Unterstützung Jugendlicher einsetzt.',
 } = Astro.props;
 const pageTitle = `${title} | GeTu Prospects e.V.`;
@@ -245,7 +247,7 @@ const currentPath = Astro.url.pathname;
     <main>
       <slot />
     </main>
-    <AltFooter />
+    <AltFooter photoCredit={photoCredit} />
 
     <!-- Header and mobile menu script -->
     <script>
