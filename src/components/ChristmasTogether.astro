@@ -1,6 +1,11 @@
 ---
 // Seasonal homepage hero for Christmas Together 2026. It replaces hero-2 until
 // Christmas is over; remove it and put <Hero2 /> back in January 2027.
+import { Image } from 'astro:assets';
+// Unsplash licence (free, no attribution required):
+// https://images.unsplash.com/photo-1763463608728-6eeb317023d2
+import festiveTable from '../assets/images/christmas/festtafel.jpg';
+
 const postUrl = '/aktuelles/christmas-together-2026';
 
 // A Herrnhut star seen from the front: long rays with short rays between.
@@ -52,6 +57,15 @@ const greetings = [
 ---
 
 <section class="christmas-hero relative overflow-hidden text-white">
+  <Image
+    src={festiveTable}
+    alt=""
+    widths={[800, 1600, 2400]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 w-full h-full object-cover"
+  />
   <div class="glow" aria-hidden="true"></div>
 
   <svg
@@ -190,17 +204,22 @@ const greetings = [
     background: #142626;
   }
 
-  /* Warm candle light behind the star and the place card. */
+  /* Darkens the photo behind the text and adds candle light behind the star. */
   .glow {
     position: absolute;
     inset: 0;
     background:
       radial-gradient(
         40rem 30rem at 72% 35%,
-        rgb(246 200 107 / 0.22),
+        rgb(246 200 107 / 0.18),
         transparent 70%
       ),
-      radial-gradient(60rem 40rem at 10% 100%, #1e3737, transparent 70%);
+      linear-gradient(
+        90deg,
+        rgb(20 38 38 / 0.94) 0%,
+        rgb(20 38 38 / 0.72) 45%,
+        rgb(20 38 38 / 0.3) 100%
+      );
   }
 
   .bulb {
