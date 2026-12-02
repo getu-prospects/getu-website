@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoGallery from '../../components/PhotoGallery.astro';
+import { formatNewsDate } from '../../lib/news';
 
 export async function getStaticPaths() {
   const newsItems = await getCollection('aktuelles');
@@ -13,181 +15,158 @@ export async function getStaticPaths() {
 
 const { newsItem } = Astro.props;
 const { Content } = await render(newsItem);
-const { title, summary, date, donationReference, cover } = newsItem.data;
-const formattedDate = date.toLocaleDateString('de-DE', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-});
+const {
+  title,
+  summary,
+  date,
+  category,
+  location,
+  project,
+  donationReference,
+  cover,
+  gallery,
+} = newsItem.data;
+const formattedDate = formatNewsDate(date);
 
 const donationRecipient = 'GeTu Prospects e.V.';
 const donationIban = 'DE94100100100064071143';
 const formattedIban = donationIban.replace(/(.{4})/g, '$1 ').trim();
 ---
 
-<BaseLayout title={title} description={summary}>
-  {donationReference ? (
-    <section class="bg-primary text-white">
-      <div class="container mx-auto px-8 pt-28 lg:pt-40 pb-16 lg:pb-24">
-        <div
-          class="grid lg:grid-cols-[1fr_minmax(0,28rem)] gap-x-16 gap-y-8 lg:gap-y-0"
+<BaseLayout title={title} description={summary} photoCredit={cover?.credit}>
+  <section class="relative overflow-hidden bg-primary text-white">
+    {cover && (
+      <>
+        <Image
+          src={cover.src}
+          alt={cover.alt}
+          widths={[800, 1600, 2400]}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+        <div class="cover-shade absolute inset-0" aria-hidden="true"></div>
+      </>
+    )}
+
+    <div
+      class:list={[
+        'container relative mx-auto px-8 pt-36 pb-16 lg:pb-20 grid gap-x-16 gap-y-10',
+        cover && 'lg:min-h-[75vh] content-end',
+        donationReference && 'lg:grid-cols-[1fr_minmax(0,26rem)] items-end',
+      ]}
+    >
+      <div>
+        <a
+          href="/aktuelles"
+          class="inline-block text-sm text-white/70 hover:text-white mb-10"
+          >← Alle Neuigkeiten</a
         >
-          <div class="lg:self-end">
-            <time
-              datetime={date.toISOString()}
-              class="text-secondary uppercase tracking-wider text-sm font-medium"
-            >
-              AKTUELLES · {formattedDate}
-            </time>
-            <h1 class="text-3xl md:text-5xl font-bold leading-tight mt-4">
-              {title}
-            </h1>
-            <div class="h-1 w-16 bg-secondary mt-6 lg:my-8" />
-          </div>
-
-          <div class="lg:col-start-1 lg:row-start-2 lg:self-start">
-            <p
-              class="text-lg md:text-xl font-light leading-relaxed text-gray-100"
-            >
-              {summary}
-            </p>
-            <a
-              href="#geschichte"
-              class="hidden lg:inline-flex items-center text-secondary font-medium mt-8"
-            >
-              Die ganze Geschichte lesen ↓
-            </a>
-          </div>
-
-          <aside
-            id="spenden"
-            class="bg-white text-body p-6 sm:p-8 scroll-mt-32 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center"
+        <p
+          class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/80"
+        >
+          <span
+            class="bg-secondary text-white text-xs font-semibold uppercase tracking-wider px-3 py-1"
+            >{category}</span
           >
-            <h2 class="text-primary text-2xl font-bold">
-              So können Sie spenden
-            </h2>
-            <dl class="space-y-3 mt-6">
-              <div class="bg-secondary text-white p-4">
-                <dt class="uppercase tracking-wider text-xs font-medium mb-1">
-                  Verwendungszweck
-                </dt>
-                <dd class="text-xl font-bold">{donationReference}</dd>
-              </div>
-              <div class="relative bg-(--tp-grey-1) p-4">
-                <dt
-                  class="text-secondary uppercase tracking-wider text-xs font-medium mb-1"
-                >
-                  IBAN
-                </dt>
-                <dd class="text-primary text-lg font-medium whitespace-nowrap">
-                  {formattedIban}
-                </dd>
-                <button
-                  type="button"
-                  data-copy={donationIban}
-                  data-copy-name="IBAN"
-                  aria-label="IBAN kopieren"
-                  class="absolute top-3 right-3 text-xs font-medium uppercase tracking-wider text-secondary bg-white hover:bg-secondary hover:text-white px-2 py-1"
-                >
-                  Kopieren
-                </button>
-              </div>
-              <div class="bg-(--tp-grey-1) p-4">
-                <dt
-                  class="text-secondary uppercase tracking-wider text-xs font-medium mb-1"
-                >
-                  Empfänger
-                </dt>
-                <dd class="text-primary text-lg font-medium">
-                  {donationRecipient}
-                  <span class="block text-body text-sm font-light">
-                    Postbank
-                  </span>
-                </dd>
-              </div>
-            </dl>
-            <p id="copy-status" class="sr-only" aria-live="polite" />
-          </aside>
-        </div>
+          <time datetime={date.toISOString()}>{formattedDate}</time>
+          {location && <span>{location}</span>}
+        </p>
+        <h1
+          class="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] mt-6 max-w-4xl"
+        >
+          {title}
+        </h1>
+        <div class="h-1 w-16 bg-secondary mt-8"></div>
+        <p
+          class="text-lg md:text-xl font-light leading-relaxed text-white/90 mt-8 max-w-2xl"
+        >
+          {summary}
+        </p>
       </div>
-    </section>
-  ) : (
-    <section class="bg-primary text-white">
-      <div class="container mx-auto px-8">
-        <div class="pt-40 pb-6 text-center">
-          <time
-            datetime={date.toISOString()}
-            class="text-secondary uppercase tracking-wider text-sm font-medium"
-          >
-            AKTUELLES · {formattedDate}
-          </time>
-        </div>
-        <div class="text-center max-w-4xl mx-auto">
-          <h1
-            class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6"
-          >
-            {title}
-          </h1>
-          <div class="flex justify-center">
-            <div class="h-1 w-16 bg-secondary mb-12" />
-          </div>
-        </div>
-        <div class="max-w-3xl mx-auto text-center pb-32">
-          <p
-            class="text-lg md:text-xl font-light leading-relaxed text-gray-100"
-          >
-            {summary}
-          </p>
-        </div>
-      </div>
-    </section>
-  )}
 
-  <section id="geschichte" class="py-24 lg:py-32 bg-white scroll-mt-24">
+      {donationReference && <aside
+        id="spenden"
+        class="bg-white text-body p-6 sm:p-8 scroll-mt-32"
+      >
+        <h2 class="text-primary text-2xl font-bold">So können Sie spenden</h2>
+        <dl class="space-y-3 mt-6">
+          <div class="bg-secondary text-white p-4">
+            <dt class="uppercase tracking-wider text-xs font-medium mb-1">
+              Verwendungszweck
+            </dt>
+            <dd class="text-xl font-bold">{donationReference}</dd>
+          </div>
+          <div class="relative bg-(--tp-grey-1) p-4">
+            <dt
+              class="text-secondary uppercase tracking-wider text-xs font-medium mb-1"
+            >
+              IBAN
+            </dt>
+            <dd class="text-primary text-lg font-medium whitespace-nowrap">
+              {formattedIban}
+            </dd>
+            <button
+              type="button"
+              data-copy={donationIban}
+              data-copy-name="IBAN"
+              aria-label="IBAN kopieren"
+              class="absolute top-3 right-3 text-xs font-medium uppercase tracking-wider text-secondary bg-white hover:bg-secondary hover:text-white px-2 py-1"
+            >
+              Kopieren
+            </button>
+          </div>
+          <div class="bg-(--tp-grey-1) p-4">
+            <dt
+              class="text-secondary uppercase tracking-wider text-xs font-medium mb-1"
+            >
+              Empfänger
+            </dt>
+            <dd class="text-primary text-lg font-medium">
+              {donationRecipient}
+              <span class="block text-body text-sm font-light">Postbank</span>
+            </dd>
+          </div>
+        </dl>
+        <p id="copy-status" class="sr-only" aria-live="polite"></p>
+      </aside>}
+    </div>
+  </section>
+
+  <section class="py-20 lg:py-28 bg-white">
     <div class="container mx-auto px-8">
       <div class="max-w-3xl mx-auto">
-        {cover && <figure class="mb-16">
-          <Image
-            src={cover.src}
-            alt={cover.alt}
-            widths={[768, 1536]}
-            sizes="(min-width: 768px) 48rem, 100vw"
-            class="w-full aspect-16/9 object-cover"
-          />
-          {cover.credit && <figcaption class="text-sm text-body mt-3">
-            Foto:{' '}
-            <a
-              href={cover.credit.authorUrl}
-              class="text-secondary hover:underline"
-            >
-              {cover.credit.author}
-            </a
-            >{' '} auf{' '}
-            <a
-              href={cover.credit.sourceUrl}
-              class="text-secondary hover:underline"
-            >
-              Unsplash
-            </a>
-          </figcaption>}
-        </figure>}
         <div class="news-content text-body text-lg font-light leading-relaxed">
           <Content />
         </div>
 
-        <a
-          href="/aktuelles"
-          class="inline-flex items-center text-secondary font-medium mt-16"
+        {gallery && (
+          <PhotoGallery title={gallery.title} images={gallery.images} />
+        )}
+
+        <div
+          class="flex flex-wrap items-center justify-between gap-4 mt-16 pt-8 border-t border-(--tp-border-2) text-sm"
         >
-          ← Alle Neuigkeiten
-        </a>
+          <p class="text-body">{formattedDate}{location && ` · ${location}`}</p>
+          <p class="flex gap-6 font-medium">
+            {project && <a
+              href={`/projekte#${project}`}
+              class="text-secondary hover:underline"
+              >Zum Projekt →</a
+            >}
+            <a href="/aktuelles" class="text-primary hover:text-secondary"
+              >Alle Neuigkeiten</a
+            >
+          </p>
+        </div>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  const copyStatus = document.getElementById('copy-status')!;
+  const copyStatus = document.getElementById('copy-status');
   for (const copyButton of document.querySelectorAll<HTMLButtonElement>(
     '[data-copy]',
   )) {
@@ -197,11 +176,12 @@ const formattedIban = donationIban.replace(/(.{4})/g, '$1 ').trim();
       try {
         await navigator.clipboard.writeText(copyButton.dataset.copy ?? '');
         copyButton.textContent = 'Kopiert';
-        copyStatus.textContent = `${copyName} kopiert`;
+        if (copyStatus) copyStatus.textContent = `${copyName} kopiert`;
       } catch {
         // Some in-app browsers block the clipboard; the value stays visible.
         copyButton.textContent = 'Bitte manuell kopieren';
-        copyStatus.textContent = `${copyName} konnte nicht kopiert werden`;
+        if (copyStatus)
+          copyStatus.textContent = `${copyName} konnte nicht kopiert werden`;
       }
       setTimeout(() => (copyButton.textContent = buttonLabel), 2000);
     });
@@ -209,8 +189,29 @@ const formattedIban = donationIban.replace(/(.{4})/g, '$1 ').trim();
 </script>
 
 <style>
+  .cover-shade {
+    background:
+      linear-gradient(to top, rgb(30 55 55 / 0.95), rgb(30 55 55 / 0.55) 60%),
+      linear-gradient(to right, rgb(30 55 55 / 0.7), transparent);
+  }
+
   .news-content :global(p) {
     margin-bottom: 1.5rem;
+  }
+
+  /* The first paragraph leads into the story. */
+  .news-content :global(> p:first-child) {
+    color: var(--color-primary);
+    font-size: 1.25rem;
+    line-height: 1.6;
+    font-weight: 400;
+    margin-bottom: 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .news-content :global(> p:first-child) {
+      font-size: 1.375rem;
+    }
   }
 
   .news-content :global(ul) {

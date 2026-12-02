@@ -1,0 +1,134 @@
+---
+// Square photo grid; a click opens the photo large, with previous and next.
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
+
+interface Props {
+  title: string;
+  images: { src: ImageMetadata; alt: string }[];
+}
+
+const { title, images } = Astro.props;
+const photos = await Promise.all(
+  images.map(async (photo) => ({
+    ...photo,
+    large: (await getImage({ src: photo.src, width: 1600, format: 'webp' }))
+      .src,
+  })),
+);
+---
+
+<section class="photo-gallery mt-16">
+  <h2 class="text-primary text-[1.75rem] font-bold leading-tight mb-8">
+    {title}
+  </h2>
+  <ul class="grid grid-cols-2 md:grid-cols-3 gap-3">
+    {photos.map((photo, index) => <li>
+      <button
+        type="button"
+        class="group block w-full overflow-hidden cursor-zoom-in focus-visible:outline-4 focus-visible:outline-secondary"
+        data-index={index}
+        data-large={photo.large}
+        data-alt={photo.alt}
+        aria-label={`Foto ${index + 1} von ${photos.length} groß anzeigen: ${photo.alt}`}
+      >
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          widths={[320, 640]}
+          sizes="(min-width: 768px) 16rem, 50vw"
+          class="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </button>
+    </li>)}
+  </ul>
+
+  <dialog
+    class="lightbox m-auto max-w-none max-h-none w-screen h-dvh bg-transparent p-0 backdrop:bg-black/90"
+    aria-label={title}
+  >
+    <div class="w-full h-full flex items-center justify-center p-4 sm:p-16">
+      <img class="max-w-full max-h-full object-contain" alt="" />
+    </div>
+    <p
+      class="counter absolute bottom-5 left-1/2 -translate-x-1/2 text-white/70 text-sm"
+      aria-live="polite"
+    ></p>
+    <button
+      type="button"
+      data-action="close"
+      class="absolute top-4 right-4 text-white/80 hover:text-white p-2 text-3xl leading-none"
+      aria-label="Schließen"
+    >
+      ×
+    </button>
+    {photos.length > 1 && (
+      <>
+        <button
+          type="button"
+          data-action="prev"
+          class="absolute left-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white p-3 text-4xl"
+          aria-label="Vorheriges Foto"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          data-action="next"
+          class="absolute right-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white p-3 text-4xl"
+          aria-label="Nächstes Foto"
+        >
+          ›
+        </button>
+      </>
+    )}
+  </dialog>
+</section>
+
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>(
+    '.photo-gallery',
+  )) {
+    const thumbs = [
+      ...gallery.querySelectorAll<HTMLButtonElement>('button[data-index]'),
+    ];
+    const dialog = gallery.querySelector('dialog')!;
+    const image = dialog.querySelector('img')!;
+    const counter = dialog.querySelector('.counter')!;
+    let current = 0;
+
+    const show = (index: number) => {
+      current = (index + thumbs.length) % thumbs.length;
+      const { large, alt } = thumbs[current].dataset;
+      image.src = large ?? '';
+      image.alt = alt ?? '';
+      counter.textContent = `${current + 1} / ${thumbs.length}`;
+    };
+
+    for (const thumb of thumbs) {
+      thumb.addEventListener('click', () => {
+        show(Number(thumb.dataset.index));
+        dialog.showModal();
+      });
+    }
+
+    dialog.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      const action =
+        target.closest<HTMLElement>('[data-action]')?.dataset.action;
+      if (action === 'prev') show(current - 1);
+      else if (action === 'next') show(current + 1);
+      // A click on the dark area around the photo closes it too.
+      else if (action === 'close' || target === image.parentElement)
+        dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+
+    // Return focus to the photo that was open.
+    dialog.addEventListener('close', () => thumbs[current].focus());
+  }
+</script>

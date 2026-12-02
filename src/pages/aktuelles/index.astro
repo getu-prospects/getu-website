@@ -1,50 +1,81 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsCard from '../../components/NewsCard.astro';
+import NewsFeature from '../../components/NewsFeature.astro';
+import { getNewsItems } from '../../lib/news';
 
-const newsItems = (await getCollection('aktuelles')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const [featuredItem, ...otherItems] = await getNewsItems();
 ---
 
 <BaseLayout title="Aktuelles">
   <section class="bg-primary text-white">
-    <div class="container mx-auto px-8">
-      <div class="pt-40 pb-6 text-center">
-        <span
-          class="text-secondary uppercase tracking-wider text-sm font-medium"
-          >AKTUELLES</span
-        >
-      </div>
-
-      <div class="text-center">
-        <h1
-          class="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
-        >
-          Neues aus dem Verein
-        </h1>
-        <div class="flex justify-center">
-          <div class="h-1 w-16 bg-secondary mb-12"></div>
-        </div>
-      </div>
-
-      <div class="max-w-3xl mx-auto text-center pb-32">
-        <p class="text-lg md:text-xl font-light leading-relaxed text-gray-100">
-          Geschichten, Neuigkeiten und Möglichkeiten, unsere Arbeit zu
-          unterstützen.
-        </p>
-      </div>
+    <div class="container mx-auto px-8 pt-40 pb-16 lg:pb-20">
+      <h1 class="text-5xl md:text-6xl font-bold leading-tight">
+        Neues aus dem Verein
+      </h1>
+      <div class="h-1 w-16 bg-secondary mt-6"></div>
+      <p
+        class="text-lg md:text-xl font-light leading-relaxed text-gray-100 mt-6 max-w-2xl"
+      >
+        Veranstaltungen, Projekte und Geschichten aus unserer Gemeinschaft.
+      </p>
     </div>
   </section>
 
-  <section class="py-24 lg:py-32 bg-(--tp-grey-1)">
+  <section class="py-20 lg:py-28 bg-(--tp-grey-1)">
     <div class="container mx-auto px-8">
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {newsItems.map((newsItem) => (
-          <NewsCard newsItem={newsItem} />
-        ))}
+      {featuredItem && <NewsFeature newsItem={featuredItem} />}
+
+      {otherItems.length > 0 && (
+        <>
+          <div class="flex items-center gap-6 mt-20 mb-10">
+            <h2 class="text-secondary font-semibold whitespace-nowrap">
+              Weitere Artikel
+            </h2>
+            <div class="flex-1 h-px bg-(--tp-grey-2)/30"></div>
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {otherItems.map((newsItem) => (
+              <NewsCard newsItem={newsItem} />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  </section>
+
+  <section class="bg-primary text-white py-16 lg:py-20">
+    <div
+      class="container mx-auto px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8"
+    >
+      <div>
+        <h2 class="text-3xl lg:text-4xl font-bold">Bleiben Sie informiert</h2>
+        <p class="text-white/70 font-light mt-4 max-w-xl">
+          Fotos und Neuigkeiten von unseren Veranstaltungen teilen wir auch auf
+          Instagram.
+        </p>
       </div>
+      <a
+        href="https://www.instagram.com/getuprospectsberlin/"
+        class="flex items-center gap-4 border border-white/20 px-6 py-4 hover:bg-secondary hover:border-secondary transition-colors self-start lg:self-auto"
+      >
+        <svg
+          class="w-6 h-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"></circle>
+        </svg>
+        <span>
+          <span class="block font-semibold">Instagram</span>
+          <span class="block text-white/60 text-sm">@getuprospectsberlin</span>
+        </span>
+      </a>
     </div>
   </section>
 </BaseLayout>

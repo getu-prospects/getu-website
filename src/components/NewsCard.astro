@@ -1,20 +1,21 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
+import { formatNewsDate } from '../lib/news';
 
 interface Props {
   newsItem: CollectionEntry<'aktuelles'>;
 }
 
 const { newsItem } = Astro.props;
-const { title, summary, date, cover } = newsItem.data;
+const { title, summary, date, category, cover } = newsItem.data;
 ---
 
 <a
   href={`/aktuelles/${newsItem.id}`}
   class="group bg-white flex flex-col shadow-sm hover:shadow-xl transition-shadow duration-300"
 >
-  <div class="relative overflow-hidden aspect-16/10 bg-primary">
+  <div class="relative overflow-hidden aspect-4/3 bg-primary">
     {cover && (
       <Image
         src={cover.src}
@@ -24,20 +25,18 @@ const { title, summary, date, cover } = newsItem.data;
         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
       />
     )}
-    <time
-      datetime={date.toISOString()}
-      class="absolute top-4 left-4 bg-secondary text-white text-xs font-semibold uppercase tracking-wider px-3 py-1.5"
+    <span
+      class="absolute top-0 left-0 bg-secondary text-white text-xs font-semibold uppercase tracking-wider px-3 py-1.5"
     >
-      {date.toLocaleDateString('de-DE', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-      })}
-    </time>
+      {category}
+    </span>
   </div>
-  <div class="p-8 flex flex-col flex-1 border-t-4 border-secondary">
+  <div class="p-8 flex flex-col flex-1">
+    <time datetime={date.toISOString()} class="text-sm text-body">
+      {formatNewsDate(date)}
+    </time>
     <h3
-      class="text-xl font-bold text-primary group-hover:text-secondary transition-colors"
+      class="text-xl font-bold text-primary mt-2 group-hover:text-secondary transition-colors"
     >
       {title}
     </h3>
