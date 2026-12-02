@@ -34,4 +34,4 @@ Damit dieser Abend möglich wird, sind wir auf Spenden angewiesen. Was immer Sie
 
 Sie können auch Essen und Getränke, warme Kleidung, kleine Geschenke oder Deko **mitbringen**. Oder Sie **helfen mit**, am Tag selbst oder mit Musik, einem Gedicht oder einem kleinen Theaterstück. Schreiben Sie uns dazu an [info@getu-prospects.de](mailto:info@getu-prospects.de).
 
-Erzählen Sie gern in Ihrem Umfeld davon. Sie finden uns auch auf Instagram und Facebook unter @getuprospectsberlin.
+Erzählen Sie gern in Ihrem Umfeld davon. Sie finden uns auch auf [Instagram](https://www.instagram.com/getuprospectsberlin/) und Facebook unter @getuprospectsberlin.

@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteCallout from '../components/SiteCallout.astro';
 import ChristmasTogether from '../components/ChristmasTogether.astro';
@@ -8,13 +8,25 @@ import Familienberatung from '../assets/images/services/beratung.jpg';
 import Erziehungsbeistand from '../assets/images/services/erziehung.jpg';
 import Einzelfallhilfe from '../assets/images/services/hilfe.jpg';
 
+// The Christmas hero shows this post's cover photo; its credit goes in the footer.
+const christmasPost = await getEntry('aktuelles', 'christmas-together-2026');
+if (!christmasPost?.data.cover) {
+  throw new Error('christmas-together-2026 needs a cover photo for the hero');
+}
+
 const latestNewsItems = (await getCollection('aktuelles'))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
 ---
 
-<BaseLayout title="Interkultureller Verein in Berlin">
-  <ChristmasTogether />
+<BaseLayout
+  title="Interkultureller Verein in Berlin"
+  photoCredit={christmasPost.data.cover.credit}
+>
+  <ChristmasTogether
+    postUrl={`/aktuelles/${christmasPost.id}`}
+    cover={christmasPost.data.cover}
+  />
 
   {latestNewsItems.length > 0 && <section
     class="bg-(--tp-grey-1) py-24 lg:py-32"
