@@ -33,16 +33,18 @@ Zur Eröffnung kamen die Bezirksbürgermeisterin von Reinickendorf und die Einsa
 
 ## Partnerschaft mit dem Elisabethstift
 
-Besonders gefreut hat uns die Beteiligung des Elisabethstifts, das in der Alten Fasanerie zu Hause ist. Dank dieser Zusammenarbeit können wir die schönen Räume für unsere regelmäßigen Treffen nutzen.
+Besonders gefreut hat uns die Beteiligung des Elisabethstifts, das in der Alten Fasanerie zu Hause ist. Dank dieser Zusammenarbeit konnten wir den Stammtisch in den schönen Räumen der Alten Fasanerie eröffnen.
 
 ## Teil einer bezirksweiten Initiative
 
-Unser Stammtisch ist Teil der Reinickendorfer Strategie gegen Einsamkeit. Im Bezirk gibt es fünf solcher Treffpunkte, und wir betreuen den Standort in der Alten Fasanerie. Mehr dazu finden Sie auf der [Seite des Bezirksamts](https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/beauftragte/einsamkeit/artikel.1609231.php).
+Unser Stammtisch ist Teil der Reinickendorfer Strategie gegen Einsamkeit. Im Bezirk gibt es fünf solcher Treffpunkte, und wir betreuen einen davon. Mehr dazu finden Sie auf der [Seite des Bezirksamts](https://www.berlin.de/ba-reinickendorf/politik-und-verwaltung/beauftragte/einsamkeit/artikel.1609231.php).
 
 ## Kommen Sie vorbei
 
+Der Stammtisch trifft sich inzwischen an einem neuen Ort:
+
 - **Wann:** jeden 3. Freitag im Monat, 15 bis 18 Uhr
-- **Wo:** Alte Fasanerie, „Hofstube“, Fasanerie 10, 13469 Berlin
+- **Wo:** Wilhelmsruher Damm 159, 13439 Berlin
 - **Kosten:** keine, Kaffee und Kuchen inklusive
 - **Anmeldung:** nicht nötig
 
