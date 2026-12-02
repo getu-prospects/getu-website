@@ -24,6 +24,7 @@ Für viele Menschen in unserer Stadt ist Heiligabend der einsamste Abend des Jah
 
 Bitte melden Sie sich bis **10. Dezember 2026** an. Ein Weg genügt:
 
+- online über unser [Anmeldeformular](https://docs.google.com/forms/d/e/1FAIpQLSePa7NWU3Tkn90AfoJEgLzO0qDGj77PocUeR3b5co_kZGwUZA/viewform)
 - per WhatsApp an [+49 172 432 83 26](https://wa.me/491724328326)
 - per E-Mail an [info@getu-prospects.de](mailto:info@getu-prospects.de)
 

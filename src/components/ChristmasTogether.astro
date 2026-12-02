@@ -11,6 +11,8 @@ if (!cover) {
   throw new Error('christmas-together-2026 needs a cover photo for the hero');
 }
 const postUrl = `/aktuelles/${post.id}`;
+const registrationFormUrl =
+  'https://docs.google.com/forms/d/e/1FAIpQLSePa7NWU3Tkn90AfoJEgLzO0qDGj77PocUeR3b5co_kZGwUZA/viewform';
 
 // A Herrnhut star seen from the front: long rays with short rays between.
 const starPoints = (rays: number, outer: number, inner: number) =>
@@ -122,7 +124,7 @@ const greetings = [
       </p>
       <div class="flex flex-wrap items-center gap-4 mt-10">
         <a
-          href={`${postUrl}#anmeldung-bis-10-dezember`}
+          href={registrationFormUrl}
           class="bg-secondary text-white py-4 px-8 font-semibold hover:bg-(--candle) hover:text-primary transition-colors"
         >
           Platz reservieren
