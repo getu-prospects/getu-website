@@ -11,6 +11,30 @@ const starPoints = (rays: number, outer: number, inner: number) =>
     return `${(100 + radius * Math.cos(angle)).toFixed(1)},${(100 + radius * Math.sin(angle)).toFixed(1)}`;
   }).join(' ');
 
+// A string of fairy lights in swags across the hero: wire path and bulb positions.
+const swagWidth = 240;
+const swagSag = 46;
+const bulbColours = ['#f6c86b', '#e5484d', '#8fe1de', '#fe7f4c'];
+const swags = Array.from({ length: 7 }, (_, i) => i * swagWidth);
+const wirePath = swags
+  .map(
+    (x) =>
+      `M${x},8 Q${x + swagWidth / 2},${8 + swagSag * 2} ${x + swagWidth},8`,
+  )
+  .join(' ');
+const bulbs = swags.flatMap((x, swagIndex) =>
+  [0.2, 0.4, 0.6, 0.8].map((t, i) => {
+    const bx = x + swagWidth * t;
+    const by = 8 + 2 * (1 - t) * t * swagSag * 2;
+    return {
+      x: bx,
+      y: by,
+      colour: bulbColours[(swagIndex * 4 + i) % bulbColours.length],
+      delay: ((swagIndex * 4 + i) * 0.7) % 4,
+    };
+  }),
+);
+
 const greetings = [
   { text: 'Frohe Weihnachten', lang: 'de' },
   { text: 'Merry Christmas', lang: 'en' },
@@ -30,15 +54,38 @@ const greetings = [
 <section class="christmas-hero relative overflow-hidden text-white">
   <div class="glow" aria-hidden="true"></div>
 
+  <svg
+    class="lights absolute left-0 top-24 w-full h-28"
+    viewBox="0 0 1680 112"
+    preserveAspectRatio="xMidYMin slice"
+    aria-hidden="true"
+  >
+    <path d={wirePath} fill="none" stroke="#0c1a1a" stroke-width="2.5"></path>
+    {bulbs.map(({ x, y, colour, delay }) => <g
+      transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}
+    >
+      <rect x="-3.5" y="0" width="7" height="7" rx="1.5" fill="#0c1a1a" />
+      <ellipse
+        class="bulb"
+        cx="0"
+        cy="16"
+        rx="7"
+        ry="11"
+        fill={colour}
+        style={`--glow: ${colour}; animation-delay: ${delay}s`}
+      />
+    </g>)}
+  </svg>
+
   <div
-    class="container relative mx-auto px-8 pt-32 lg:pt-36 pb-14 lg:pb-12 grid lg:grid-cols-[1.15fr_1fr] gap-16 items-center"
+    class="container relative mx-auto px-8 pt-48 lg:pt-44 pb-14 lg:pb-10 grid lg:grid-cols-[1.15fr_1fr] gap-16 items-center"
   >
     <div>
       <p class="text-(--candle) font-semibold">
         Christmas Together, Heiligabend 2026
       </p>
       <h1
-        class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.02] tracking-tight mt-5 max-w-[12ch]"
+        class="text-5xl sm:text-6xl lg:text-[4.25rem] font-extrabold leading-[1.02] tracking-tight mt-5 max-w-[12ch]"
       >
         Ein Platz am Tisch ist für Sie frei.
       </h1>
@@ -156,6 +203,17 @@ const greetings = [
       radial-gradient(60rem 40rem at 10% 100%, #1e3737, transparent 70%);
   }
 
+  .bulb {
+    filter: drop-shadow(0 0 6px var(--glow)) drop-shadow(0 0 14px var(--glow));
+    animation: twinkle 4s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    50% {
+      opacity: 0.55;
+    }
+  }
+
   .star {
     color: rgb(246 200 107 / 0.6);
     filter: drop-shadow(0 0 24px rgb(246 200 107 / 0.55));
@@ -190,7 +248,8 @@ const greetings = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .track {
+    .track,
+    .bulb {
       animation: none;
     }
   }
